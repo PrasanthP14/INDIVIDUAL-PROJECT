@@ -1,12 +1,16 @@
 
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "react-router-dom";
+import { Registerschema } from "../../Components/Registerschema";
 
 function Register() {
 
     const navigate = useNavigate();
 
-    const { register, handleSubmit } = useForm();
+    const { register, handleSubmit, formState: { errors } } = useForm({
+        resolver: zodResolver(Registerschema)
+    });
 
     function onSubmit1(data) {
         console.log(data);
@@ -31,6 +35,7 @@ function Register() {
                     placeholder="Enter your name"
                     {...register("name")}
                 />
+                {errors.name && <p>{errors.name.message}</p>}
 
                 <br /><br />
 
@@ -41,6 +46,7 @@ function Register() {
                     placeholder="Enter your email"
                     {...register("email")}
                 />
+                {errors.email && <p>{errors.email.message}</p>}
 
                 <br /><br />
 
@@ -51,6 +57,7 @@ function Register() {
                     placeholder="Enter mobile number"
                     {...register("mobile")}
                 />
+                {errors.mobile && <p>{errors.mobile.message}</p>}
 
                 <br /><br />
 
@@ -61,6 +68,7 @@ function Register() {
                     placeholder="Enter password"
                     {...register("password")}
                 />
+                {errors.password && <p>{errors.password.message}</p>}
 
                 <br /><br />
 
@@ -71,6 +79,7 @@ function Register() {
                     placeholder="Confirm password"
                     {...register("confirmPassword")}
                 />
+                {errors.confirmPassword && <p>{errors.confirmPassword.message}</p>}
 
                 <br /><br />
 
