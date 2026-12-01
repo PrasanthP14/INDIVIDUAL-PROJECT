@@ -1,3 +1,5 @@
+import { Outlet } from 'react-router-dom'
+
 function AdminLayout() {
   return (
     <div>
@@ -9,6 +11,7 @@ function AdminLayout() {
       <p>Manage Bookings</p>
       <p>Settings</p>
 
+      <Outlet />
       <button>Logout</button>
     </div>
   )

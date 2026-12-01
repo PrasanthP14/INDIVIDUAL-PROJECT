@@ -33,12 +33,14 @@ function App() {
         <Route path="/profile" element={<Profile />} />
 
         <Route path="/admin/login" element={<AdminLogin />} />
-        <Route path="/admin" element={<AdminLayout />} />
-        <Route path="/admin/dashboard" element={<AdminDashboard />} />
-        <Route path="/admin/halls" element={<ManageHalls />} />
-        <Route path="/admin/bookings" element={<ManageBookings />} />
-        <Route path="/admin/users" element={<UserDetails />} />
-        <Route path="/admin/settings" element={<Settings />} />
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<AdminDashboard />} />
+          <Route path="dashboard" element={<AdminDashboard />} />
+          <Route path="halls" element={<ManageHalls />} />
+          <Route path="bookings" element={<ManageBookings />} />
+          <Route path="users" element={<UserDetails />} />
+          <Route path="settings" element={<Settings />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   )
