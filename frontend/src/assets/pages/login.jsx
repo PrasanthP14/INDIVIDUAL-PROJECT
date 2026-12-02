@@ -27,35 +27,63 @@ function Login() {
         navigate("/dashboard", { state: response.data.user })
       }
     } catch (error) {
-      alert(error.response?.data?.message || "Login failed")
-    }
+    console.log(error.response.data)
+
+    alert(
+        error.response.data.message ||
+        error.response.data.error ||
+        error.message ||
+        "Login failed"
+    )
+}
   }
 
   return (
-    <div>
-      <h1>Login Page</h1>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="email"
-          placeholder="Enter email"
-          name="email"
-          onChange={handleChange}
-          required
-        />
-        <br /><br />
+    <div className="min-h-screen w-full bg-gray-100 flex items-center justify-center">
 
-        <input
-          type="password"
-          placeholder="Enter password"
-          name="password"
-          onChange={handleChange}
-          required
-        />
-        <br /><br />
+      <div className="bg-white w-full max-w-md p-10 rounded-xl shadow-lg">
 
-        <button type="submit">Login</button>
-      </form>
-      <p><Link to="/register">Register</Link></p>
+        <h1 className="text-3xl font-bold text-center mb-7">
+          Login Page
+        </h1>
+
+        <form onSubmit={handleSubmit} className="space-y-5">
+
+          <input
+            type="email"
+            placeholder="Enter email"
+            name="email"
+            onChange={handleChange}
+            required
+            className="w-full border border-black rounded-md px-3 py-3 text-lg outline-none"
+          />
+
+          <input
+            type="password"
+            placeholder="Enter password"
+            name="password"
+            onChange={handleChange}
+            required
+            className="w-full border border-black rounded-md px-3 py-3 text-lg outline-none"
+          />
+
+          <button
+            type="submit"
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-md text-lg"
+          >
+            Login
+          </button>
+
+        </form>
+
+        <p className="text-center mt-5">
+          <Link to="/register" className="text-blue-600 hover:underline">
+            Register
+          </Link>
+        </p>
+
+      </div>
+
     </div>
   )
 }

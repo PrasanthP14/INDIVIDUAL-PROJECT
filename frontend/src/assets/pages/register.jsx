@@ -18,11 +18,14 @@ function Register() {
                 navigate("/");
             }
         } catch (error) {
-            console.log(error);
-            alert(error.response?.data?.message || "Registration failed");
-        }
-    };
-
+    console.log(error);
+        alert(
+        (error.response && error.response.data && error.response.data.message) ||
+        error.message ||
+        "Registration failed"
+    );
+}
+    }
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
             <form
