@@ -1,128 +1,137 @@
-const User = require("../models/user");
-const bcrypt = require("bcrypt");
+const User = require("../models/user")
+const bcrypt = require("bcrypt")
+const jwt = require("jsonwebtoken")
+const dotenv = require("dotenv")
+dotenv.config()
 
-const registerUser = async (req, res) => {
-    try {
-        const { name, email, password, age } = req.body;
+const registerUser = async(req, res) =>{
+    try{
+        const { name, email, password, age} = req.body
 
-        if (!name || !email || !password || !age) {
-            return res.status(400).json({
-                success: false,
-                message: "All fields are required"
-            });
-        }
+        if(!name || !email || !password || !age){
+             return res.status(400).json({
+                 success: false,
+                 message: "all fields are required"
+             })
+         }
 
-        const existingUser = await User.findOne({ email: email.toLowerCase().trim() });
-        if (existingUser) {
+        const existinguser = await User.findOne({email})
+        console.log(existinguser)
+        if(existinguser){
             return res.status(409).json({
                 success: false,
-                message: "Email already exists"
-            });
+                message: "user already exists",
+                data: email
+            })
         }
 
-        const hashedPassword = await bcrypt.hash(password, 10);
+        const hasedpassword = await bcrypt.hash(password, 10);
         const data = new User({
             name,
-            email: email.toLowerCase().trim(),
-            password: hashedPassword,
+            email,
+            password: hasedpassword,
             age
-        });
-
-        await data.save();
+        })
+        console.log(data)
+        await data.save()
+        console.log("after save")
 
         res.status(200).json({
             success: true,
             message: "Data stored successfully",
-            data: {
-                id: data._id,
-                name: data.name,
-                email: data.email,
-                age: data.age
-            }
-        });
+            data: data
+        })
 
-    } catch (error) {
-        if (error.code === 11000) {
-            return res.status(409).json({
-                success: false,
-                message: "Email already exists"
-            });
-        }
+    }catch(error){
 
-        if (error.name === "ValidationError") {
+        if(error.message === "validationError"){
             return res.status(400).json({
                 success: false,
                 message: error.message
-            });
+            })
+        }
+
+        if(error.code === 11000){
+            return res.status(409).json({
+                success: false,
+                message: "Email already exists"
+            })
         }
 
         res.status(500).json({
             success: false,
-            message: "Registration failed"
-        });
+            message: "Registraiton failed",
+            data: error.message
+        })
     }
-};
+}
 
-const loginUser = async (req, res) => {
-    try {
-        const { email, password } = req.body;
 
-        if (!email || !password) {
-            return res.status(400).json({
-                success: false,
-                message: "Email and password are required"
-            });
-        }
-
-        const user = await User.findOne({ email: email.toLowerCase().trim() });
-
-        if (!user) {
-            return res.status(400).json({
-                success: false,
-                message: "No user found"
-            });
-        }
-
-        const validPassword = await bcrypt.compare(password, user.password);
-        if (!validPassword) {
-            return res.status(400).json({
-                success: false,
-                message: "Password is wrong"
-            });
-        }
-
-        res.status(200).json({
-            success: true,
-            message: "Login success",
-            user: {
-                id: user._id,
-                name: user.name,
-                email: user.email,
-                age: user.age
-            }
-        });
-    } catch (error) {
-        res.status(500).json({
+const loginUser = async(req,res) => {
+    try{
+        const {email, password} = req.body;
+    const user = await User.findOne({email})
+    if(!user){
+        return res.status(400).json({
             success: false,
-            message: "Login failed"
-        });
+            message: "no user id found"
+        })
     }
-};
 
-const getusers = async (req, res) => {
-    try {
-        const users = await User.find().select("-password");
+    const validpassword = await bcrypt.compare(
+        password, user.password
+    )
+
+    if(!validpassword){
+        return res.status(400).json({
+            success: false,
+            message: "password is wrong"
+        })
+    }
+    const token = jwt.sign(
+        {
+            id: user._id,
+            role: "user"
+        },
+        process.env.JWT_SECRET,{
+            expiresIn: "1d"
+        }
+    )
+    console.log(token)
+
+    res.status(200).json({
+        success: true,
+        message: "login success",
+        token: token,
+        user: {
+            id: user._id,
+            name: user.name,
+            email: user.email,
+            age: user.age
+        }
+    })
+    } catch(error){
+        res.status(500).json({
+            success:false,
+            message: error
+        })
+    }
+}
+
+const getusers = async(req,res) => {
+    try{
+        const users = await User.find().select("-password")
         res.status(200).json({
             success: true,
-            message: "Data fetched",
+            message: "data fetched",
             data: users
-        });
-    } catch (error) {
+        })
+    } catch(error){
         res.status(500).json({
             success: false,
-            message: "Could not fetch users"
-        });
+            message: error.message
+        })
     }
-};
+}
 
-module.exports = { registerUser, loginUser, getusers };
+module.exports = {registerUser, loginUser, getusers}
