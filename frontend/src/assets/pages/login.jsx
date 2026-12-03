@@ -1,7 +1,7 @@
-
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import API from '../../Components/api'
+import { jwtDecode } from "jwt-decode";
 
 function Login() {
   const navigate = useNavigate()
@@ -23,8 +23,9 @@ function Login() {
     try {
       const response = await API.post("/api/users/login", logindata)
       if (response.data.success === true) {
+        localStorage.setItem("token", response.data.token);
         alert("Login success")
-        navigate("/dashboard", { state: response.data.user })
+        navigate("/dashboard", { state: response.data.data })
       }
     } catch (error) {
     console.log(error.response.data)

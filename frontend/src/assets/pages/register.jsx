@@ -1,3 +1,4 @@
+
 import { useForm } from "react-hook-form";
 import { useNavigate, Link } from "react-router-dom";
 import API from "../../Components/api";
@@ -18,23 +19,31 @@ function Register() {
                 navigate("/");
             }
         } catch (error) {
-    console.log(error);
-        alert(
-        (error.response && error.response.data && error.response.data.message) ||
-        error.message ||
-        "Registration failed"
-    );
-}
+            console.log(error);
+            alert(
+                (error.response && error.response.data && error.response.data.message) ||
+                error.message ||
+                "Registration failed"
+            );
+        }
     }
+
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
             <form
                 onSubmit={handleSubmit(onSubmit1)}
                 className="w-full max-w-sm rounded-lg border bg-white p-6 shadow-md"
             >
-                <h1 className="mb-6 text-center text-2xl font-bold">
-                    Register
+                {/* Added Project Title */}
+                <h1 className="mb-3 text-center text-2xl font-bold">
+                    Function Hall Booking
+                    <br />
+                    Management System
                 </h1>
+
+                <h2 className="mb-6 text-center text-xl font-semibold text-blue-600">
+                    Register
+                </h2>
 
                 <label className="mb-1 block font-medium">Name</label>
                 <input

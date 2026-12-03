@@ -10,18 +10,28 @@ function Dashboard() {
     const [apiError, setApiError] = useState("")
 
     useEffect(() => {
-        async function checkendpoint() {
-            try {
-                const response = await API.get("/api/get")
-                console.log(response.data)
-            } catch (error) {
-                console.error("Backend API request failed:", error)
-                setApiError("Could not connect to the backend.")
-            }
-        }
+    async function checkendpoint() {
+        try {
+            const token = localStorage.getItem("token");
 
-        checkendpoint()
-    }, [])
+            const response = await API.get(
+                "/api/users/getuserbyid",
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+            console.log(response.data);
+
+         }  catch (error) {
+            console.error("Backend API request failed:", error.response?.data || error.message);
+            setApiError("Backend API request failed.");
+        }
+    }
+
+    checkendpoint();
+    }, []);
 
     return (
         <div className="max-w-3xl mx-auto p-6">
