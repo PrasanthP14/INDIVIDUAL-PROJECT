@@ -78,7 +78,7 @@ function Login() {
         </form>
 
         <p className="text-center mt-5">
-          <Link to="/register" className="text-blue-600 hover:underline">
+          <Link to="/register" className="text-blue-500 hover:underline">
             Register
           </Link>
         </p>
