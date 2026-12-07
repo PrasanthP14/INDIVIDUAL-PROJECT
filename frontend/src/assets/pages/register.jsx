@@ -1,4 +1,3 @@
-
 import { useForm } from "react-hook-form";
 import { useNavigate, Link } from "react-router-dom";
 import API from "../../Components/api";
@@ -34,7 +33,7 @@ function Register() {
                 onSubmit={handleSubmit(onSubmit1)}
                 className="w-full max-w-sm rounded-lg border bg-white p-6 shadow-md"
             >
-                {/* Added Project Title */}
+                
                 <h1 className="mb-3 text-center text-2xl font-bold">
                     Function Hall Booking
                     <br />
