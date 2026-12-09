@@ -85,7 +85,7 @@ function Register() {
 
                 <p className="mt-4 text-center text-sm">
                     Already registered?{" "}
-                    <Link to="/" className="text-blue-500 hover:underline">
+                    <Link to="/" className="text-blue-600 hover:underline">
                         Login
                     </Link>
                 </p>
