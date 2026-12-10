@@ -14,7 +14,6 @@ const limiter = require("./middleware/ratelimitmiddleware");
 const app = express();
 
 const allowedorigins = [
-    "http://localhost:5173",
     "https://individual-project-umjp.vercel.app/login"
 ];
 
