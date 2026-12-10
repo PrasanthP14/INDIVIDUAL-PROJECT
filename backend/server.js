@@ -6,7 +6,7 @@ const dotenv = require("dotenv");
 
 dotenv.config();
 
-const userRoutes = require("./\Routes/userRoutes");
+const userRoutes = require("./Routes/userRoutes");
 const authRoutes = require("./Routes/authRoutes");
 const errorhandlingmiddleware = require("./middleware/errorhandlingmiddleware");
 const limiter = require("./middleware/ratelimitmiddleware");
@@ -14,7 +14,7 @@ const limiter = require("./middleware/ratelimitmiddleware");
 const app = express();
 
 const allowedorigins = [
-    "https://individual-project-umjp.vercel.app/login"
+    "https://individual-project-umjp.vercel.app"
 ];
 
 const corsOptions = {
