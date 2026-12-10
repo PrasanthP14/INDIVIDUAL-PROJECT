@@ -1,45 +1,54 @@
-const express = require("express")
-const cors = require("cors")
 
-const connectDB = require("./config/db")
-const dotenv = require("dotenv")
-dotenv.config()
-connectDB()
+const express = require("express");
+const cors = require("cors");
+const connectDB = require("./config/db");
+const dotenv = require("dotenv");
 
-const userRoutes = require("./routes/userRoutes")
-const authRoutes = require("./routes/authRoutes")
-const errorhandlingmiddleware = require("./middleware/errorhandlingmiddleware")
-const limiter = require("./middleware/ratelimitmiddleware")
-const app = express()
+dotenv.config();
 
-const allowedorigins=[
-     "http://localhost:5173"
-]
-const corsOptions={
-    origin:function(origin,callback){
-        if(!origin){
-            return callback(null,true)
-        }
-        if(allowedorigins.includes(origin)){
-            callback(null,true)
-        }else{
-            callback(new Error("Not aloowed by CORS"))
+const userRoutes = require("./routes/userRoutes");
+const authRoutes = require("./routes/authRoutes");
+const errorhandlingmiddleware = require("./middleware/errorhandlingmiddleware");
+const limiter = require("./middleware/ratelimitmiddleware");
+
+const app = express();
+
+const allowedorigins = [
+    "http://localhost:5173",
+    "https://YOUR-FRONTEND-URL.vercel.app"
+];
+
+const corsOptions = {
+    origin: function (origin, callback) {
+        if (!origin || allowedorigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
         }
     },
-    method:["GET","POST","PUT","DELETE","PATCH"],
-    allowedheader:["Content-type","Authorization"]
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+};
 
-}
+app.use(cors(corsOptions));
+app.use(express.json());
 
-app.use(cors(corsOptions))
-app.use(express.json())
+// Database connection
+connectDB();
 
-app.use("/api/users/login",limiter)
-app.use("/api/users/register",limiter)
-app.use("/api/users",limiter, userRoutes);
-app.use("/api/users",limiter, authRoutes);
-app.use(errorhandlingmiddleware)
+// Routes
+app.use("/api/users/login", limiter);
+app.use("/api/users/register", limiter);
+app.use("/api/users", limiter, userRoutes);
+app.use("/api/users", limiter, authRoutes);
 
-app.listen(5001,()=>{
-    console.log("Server is running on port 5001")
-})
+// Error handling
+app.use(errorhandlingmiddleware);
+
+// Test route
+app.get("/", (req, res) => {
+    res.send("Backend Server Running Successfully");
+});
+
+// Vercel export
+module.exports = app;
