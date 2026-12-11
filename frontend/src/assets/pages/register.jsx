@@ -78,14 +78,14 @@ function Register() {
 
                 <button
                     type="submit"
-                    className="w-full rounded bg-blue-500 p-2 font-semibold text-white hover:bg-blue-600"
+                    className="w-full rounded bg-blue-600 p-2 font-semibold text-white hover:bg-blue-600"
                 >
                     Register
                 </button>
 
                 <p className="mt-4 text-center text-sm">
                     Already registered?{" "}
-                    <Link to="/" className="text-blue-500 hover:underline">
+                    <Link to="/" className="text-blue-600 hover:underline">
                         Login
                     </Link>
                 </p>
